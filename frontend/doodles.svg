@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="440" viewBox="0 0 460 440" fill="none" stroke="#14594e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="glint" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/>
+    <path id="star" d="M0-7 2.2-2.4 7-2 3.5 1.7 4.5 6.7 0 4.2-4.5 6.8-3.7 1.8-7-1.9-2.1-2.6Z"/>
+    <path id="twist" d="M-13 1C-4 8 7-4 2-6S-5 6 7 4Q12 3 14-1"/>
+    <path id="rays" d="M-6 2-9-2M0 0 0-7M5 2 9-3"/>
+    <circle id="ring" r="2.2"/>
+  </defs>
+
+  <!-- A folded paper plane -->
+  <g transform="translate(37 37) rotate(-12)">
+    <path d="M-23-4 22-16 10 19-2 6-11 14-10 1Z"/>
+    <path d="M-10 1 22-16-2 6M-11 14-6 3"/>
+    <path d="M-14 9-21 13M-16 16-19 18"/>
+  </g>
+  <!-- A graduation cap -->
+  <g transform="translate(124 48) rotate(12)">
+    <path d="M-28-6 0-17 28-5 0 6Z"/>
+    <path d="M-17-1-16 10Q1 21 17 10L17 0M-16 6Q0 17 17 6M0-6 22 0 22 10"/>
+    <ellipse cy="-6" rx="2.5" ry="1.4"/>
+    <path d="M22 10Q19 13 19 18L25 17Q24 12 22 10Z"/>
+  </g>
+  <!-- A light bulb -->
+  <g transform="translate(218 37) rotate(-15)">
+    <path d="M-6 11C-6 4-15 2-14-8-13-24 14-24 14-7 14 2 6 4 6 11Z"/>
+    <path d="M-6 14 6 13M-5 17 5 16M-3 20Q0 24 3 19M-2 10-5-3Q0 2 5-3L2 10M-9-8Q-9-13-4-14"/>
+    <path d="M-19-5-24-4M-15-17-19-21M16-16 20-20M19-5 24-4"/>
+  </g>
+  <!-- Two message bubbles -->
+  <g transform="translate(304 48) rotate(8)">
+    <path d="M-12 8-21 14-19 5C-33-3-24-19-8-19 12-20 18-6 9 3Q2 10-12 8Z"/>
+    <path d="M12-10C29-9 29 6 20 11L22 18 13 14Q-2 16-6 9"/>
+    <path d="M-17-8-3-9M-17-3 3-4M7 8 12 8M14 3 18 3"/>
+  </g>
+  <!-- A briefcase -->
+  <g transform="translate(402 36) rotate(-9)">
+    <rect x="-22" y="-12" width="44" height="30" rx="4"/>
+    <path d="M-9-12V-16Q-9-19-6-19H6Q9-19 9-16V-12M-5-12V-15H5V-12"/>
+    <path d="M-22-5Q-22 3-4 3M4 3Q22 3 22-5M-18 12Q-18 14-15 14H-9"/>
+    <rect x="-3.5" y="0" width="7" height="7" rx="1.5"/>
+  </g>
+
+  <!-- A bookmarked notebook -->
+  <g transform="translate(67 122) rotate(11)">
+    <rect x="-16" y="-21" width="33" height="42" rx="3"/>
+    <path d="M-10-21V21M6-21V-8L10-11 13-8V-21M-5-2H11M-5 3H8M-5 8H2"/>
+    <path d="M-20-14H-13M-20-7H-13M-20 0H-13M-20 7H-13M-20 14H-13"/>
+  </g>
+  <!-- A compass -->
+  <g transform="translate(160 134) rotate(12)">
+    <circle r="20"/>
+    <path d="M-4-20C-7-28 7-28 4-20M-15 0H-12M15 0H12M0-15V-12M0 15V12"/>
+    <path d="M-9 11-3-3 9-11 3 3ZM-3-3 3 3"/>
+    <path d="M7 15Q13 12 15 7M-15-6Q-12-13-7-15"/>
+  </g>
+  <!-- A laptop -->
+  <g transform="translate(252 116) rotate(-7)">
+    <path d="M-21 11V-14Q-21-18-17-18H17Q21-18 21-14V11"/>
+    <path d="M-26 11H26Q25 17 20 17H-20Q-25 17-26 11ZM-6 11-4 14H4L6 11"/>
+    <path d="M-6-8-12-3-6 2M6-8 12-3 6 2M2-10-2 4"/>
+  </g>
+  <!-- A rocket -->
+  <g transform="translate(343 134) rotate(37)">
+    <path d="M0-27C-12-17-13-2-8 13H8C13-2 12-17 0-27Z"/>
+    <path d="M-7-17Q0-14 7-17M-10 0Q-18 5-17 19L-8 12M10 0Q18 5 17 19L8 12M-6 16H6"/>
+    <circle cy="-5" r="4.5"/>
+    <path d="M-3 20Q-4 25 0 29Q4 25 3 20M-8 22-9 26M8 22 9 25"/>
+  </g>
+  <!-- A mug -->
+  <g transform="translate(423 112) rotate(-9)">
+    <path d="M-17-6H10L8 10Q7 16 1 16H-8Q-15 16-16 7ZM10-3C24-7 22 10 9 9M-19 20H14"/>
+    <path d="M-12-10C-8-15-17-17-12-22M-3-11C2-16-7-18-2-25M5-10Q8-13 5-17"/>
+    <path d="M-4 9C-15 2-7-2-4 2-1-2 6 2-4 9Z"/>
+  </g>
+
+  <!-- A target and arrow -->
+  <g transform="translate(35 211) rotate(5)">
+    <path d="M17-9A19 19 0 1 1 9-17M11-4A12 12 0 1 1 4-11"/>
+    <circle r="5"/>
+    <path d="M0 0 21-21M13-13V-21L20-27 21-21 27-20 21-13Z"/>
+  </g>
+  <!-- A clock -->
+  <g transform="translate(121 218) rotate(-14)">
+    <circle r="17"/>
+    <path d="M-17-11Q-26-18-14-22L-9-17M17-11Q26-18 14-22L9-17M-10 14-14 20M10 14 14 20M0-11V0L8 4"/>
+    <path d="M-13 0H-11M0 13V11M13 0H11"/>
+  </g>
+  <!-- An open book -->
+  <g transform="translate(210 201) rotate(8)">
+    <path d="M0-11Q-10-18-23-15V12Q-9 10 0 16 9 10 23 12V-15Q10-18 0-11V16"/>
+    <path d="M-27-11V16Q-11 14 0 20 11 14 27 16V-11M-18-9Q-11-10-5-7M-18-3Q-11-4-5-1M-18 3Q-11 2-8 4M5-7Q12-10 18-9M5-1Q12-4 18-3M5 5Q9 3 13 3"/>
+  </g>
+  <!-- A camera -->
+  <g transform="translate(296 224) rotate(-9)">
+    <path d="M-17-10H-10L-7-16H6L10-10H17Q21-10 21-6V11Q21 15 17 15H-17Q-21 15-21 11V-6Q-21-10-17-10ZM-16-13H-13"/>
+    <circle cy="2" r="9"/>
+    <path d="M-5 1Q-5-3 0-3M13-5H16M-20-2H-13M13-2H20"/>
+  </g>
+  <!-- An award ribbon -->
+  <g transform="translate(390 207) rotate(15)">
+    <path d="M-12 5-19 22-11 20-7 27 0 10 7 27 11 20 19 22 12 5"/>
+    <path d="M0-22Q4-25 8-20Q15-21 15-14Q21-11 17-5Q20 1 14 4Q13 11 6 9Q0 15-6 9Q-13 11-14 4Q-20 1-17-5Q-21-11-15-14Q-15-21-8-20Q-4-25 0-22Z"/>
+    <circle cy="-6" r="11.5"/>
+    <use href="#star" y="-6"/>
+  </g>
+
+  <!-- A headset -->
+  <g transform="translate(65 293) rotate(13)">
+    <path d="M-19 2V-2A19 19 0 0 1 19-2V5M-15-5A15 15 0 0 1 15-5M19 10Q17 22 5 21"/>
+    <rect x="-21" y="-2" width="9" height="17" rx="4"/>
+    <rect x="12" y="-2" width="9" height="17" rx="4"/>
+    <rect x="-3" y="18" width="9" height="5" rx="2.5"/>
+  </g>
+  <!-- A pencil -->
+  <g transform="translate(162 306) rotate(46)">
+    <path d="M-6-22Q-6-26-2-26H2Q6-26 6-22V13L0 25-6 13ZM-6-18H6M-6-14H6M-6 13-2 11 2 13 6 11M-2-14V11M-2 21H2"/>
+    <path d="M10-8V6M14-2V2"/>
+  </g>
+  <!-- A calendar -->
+  <g transform="translate(261 288) rotate(-6)">
+    <rect x="-20" y="-15" width="40" height="34" rx="4"/>
+    <path d="M-20-6H20M-11-19V-11M11-19V-11M-13 1H-10M-4 1H-1M6 1H9M-13 9H-10M-4 9H-1"/>
+    <circle cx="10" cy="10" r="5"/>
+    <path d="M8 10 10 12 13 8"/>
+  </g>
+  <!-- A globe and stand -->
+  <g transform="translate(347 303) rotate(-4)">
+    <g transform="rotate(26)">
+      <circle cy="-6" r="15.5"/>
+      <ellipse cy="-6" rx="7" ry="15.5"/>
+      <path d="M-15-6H15M-12-15Q0-11 12-15M-12 3Q0-1 12 3M0-27A21 21 0 1 1 0 15"/>
+    </g>
+    <path d="M3 15V22M-9 23H15"/>
+  </g>
+  <!-- A letter -->
+  <g transform="translate(428 284) rotate(13)">
+    <rect x="-20" y="-13" width="40" height="26" rx="3"/>
+    <path d="M-19-12-3 1Q0 4 3 1L19-12M-19 12-6-1M19 12 6-1"/>
+    <use href="#rays" transform="translate(0 -19) scale(.85)"/>
+  </g>
+
+  <!-- A certificate -->
+  <g transform="translate(35 374) rotate(-13)">
+    <path d="M-16 20Q-11 17-12 11L-16-15Q-17-21-10-21H15Q20-21 20-14H12L15 11M-16-15H-22Q-22-21-16-21H-10"/>
+    <path d="M-16 20H11Q18 20 16 11H-12M-9-10H6M-7-4H4M-6 2H-1"/>
+    <circle cx="8" cy="4" r="4"/>
+  </g>
+  <!-- A pair of leaves -->
+  <g transform="translate(119 373) rotate(8)">
+    <path d="M0 8C-2-10 9-19 21-21Q23 2 0 8ZM0 0Q-24 0-21-18Q-1-18 0 0ZM0 10V0M0 5 13-13M-1-1-14-12"/>
+    <path d="M-12 10H12L9 23H-8ZM-13 14H12"/>
+  </g>
+  <!-- A friendly robot -->
+  <g transform="translate(204 382) rotate(-10)">
+    <rect x="-19" y="-12" width="38" height="28" rx="8"/>
+    <path d="M-19-4Q-26-4-24 4Q-24 8-19 8M19-4Q26-4 24 4Q24 8 19 8M0-12V-18M-7 7Q0 13 7 7"/>
+    <circle cy="-21" r="3"/>
+    <ellipse cx="-8" cy="-2" rx="1.8" ry="3"/>
+    <ellipse cx="8" cy="-2" rx="1.8" ry="3"/>
+  </g>
+  <!-- A stack of books -->
+  <g transform="translate(302 369) rotate(9)">
+    <path d="M-18-17H17C10-17 10-7 17-7H-18C-25-7-25-17-18-17ZM-14-12H11"/>
+    <path d="M-14-7H20C27-7 27 4 20 4H-14C-7 4-7-7-14-7ZM-8-2H11"/>
+    <path d="M-19 4H18C12 4 12 16 18 16H-19C-26 16-26 4-19 4ZM-16 10H-8M3 10H13M-7 10V21L-2 18 2 21V10Z"/>
+  </g>
+  <!-- A magnifier -->
+  <g transform="translate(400 380) rotate(-7)">
+    <circle cx="-5" cy="-5" r="16"/>
+    <path d="M-16-6Q-15-14-7-16M8 4 21 17Q25 22 20 24Q18 25 16 22L3 9M8 14 13 9"/>
+    <path d="M-11-4-6 1 2-9"/>
+  </g>
+
+  <use href="#glint" x="81" y="22"/>
+  <use href="#twist" transform="translate(172 22) rotate(-20) scale(.8)"/>
+  <use href="#star" transform="translate(267 56) rotate(15)"/>
+  <use href="#rays" transform="translate(355 40) rotate(30)"/>
+  <use href="#ring" x="439" y="54"/>
+  <use href="#star" transform="translate(22 87) rotate(-18)"/>
+  <use href="#rays" transform="translate(86 85) rotate(28)"/>
+  <use href="#ring" x="131" y="90"/>
+  <use href="#glint" transform="translate(187 82) scale(1.15)"/>
+  <use href="#twist" transform="translate(301 90) rotate(-18)"/>
+  <use href="#star" transform="translate(371 89) rotate(-12)"/>
+  <use href="#ring" x="414" y="71"/>
+  <use href="#twist" transform="translate(20 150) rotate(40) scale(.85)"/>
+  <use href="#glint" x="109" y="140"/>
+  <use href="#rays" transform="translate(208 141) rotate(19)"/>
+  <use href="#ring" x="282" y="155"/>
+  <use href="#glint" x="390" y="141"/>
+  <use href="#twist" transform="translate(435 169) rotate(-35) scale(.82)"/>
+  <use href="#ring" x="90" y="178"/>
+  <use href="#star" transform="translate(165 181) rotate(-18) scale(.8)"/>
+  <use href="#twist" transform="translate(252 173) rotate(-28) scale(.85)"/>
+  <use href="#glint" x="321" y="182"/>
+  <use href="#ring" x="353" y="209"/>
+  <use href="#star" transform="translate(439 220) rotate(25)"/>
+  <use href="#glint" x="78" y="227"/>
+  <use href="#twist" transform="translate(163 243) rotate(20)"/>
+  <use href="#ring" x="239" y="238"/>
+  <use href="#rays" transform="translate(343 249) rotate(14)"/>
+  <use href="#ring" x="399" y="257"/>
+  <use href="#twist" transform="translate(20 266) rotate(-12) scale(.8)"/>
+  <use href="#star" transform="translate(114 278) rotate(20)"/>
+  <use href="#glint" x="199" y="275"/>
+  <use href="#ring" x="302" y="279"/>
+  <use href="#glint" x="390" y="308"/>
+  <use href="#star" transform="translate(24 329) rotate(-9)"/>
+  <use href="#twist" transform="translate(95 331) rotate(-21)"/>
+  <use href="#ring" x="135" y="339"/>
+  <use href="#rays" transform="translate(196 341) rotate(-25)"/>
+  <use href="#star" transform="translate(252 333) rotate(-26)"/>
+  <use href="#glint" x="311" y="329"/>
+  <use href="#twist" transform="translate(402 337) rotate(26)"/>
+  <use href="#ring" x="442" y="367"/>
+  <use href="#ring" x="77" y="384"/>
+  <use href="#glint" x="160" y="372"/>
+  <use href="#twist" transform="translate(256 389) rotate(38) scale(.8)"/>
+  <use href="#star" transform="translate(354 375) rotate(-19)"/>
+  <use href="#twist" transform="translate(63 417) rotate(-16)"/>
+  <use href="#glint" x="113" y="419"/>
+  <use href="#ring" x="179" y="415"/>
+  <use href="#star" transform="translate(228 422) rotate(23)"/>
+  <use href="#rays" transform="translate(305 418) rotate(-20)"/>
+  <use href="#ring" x="373" y="421"/>
+  <use href="#glint" x="443" y="412"/>
+  <path stroke-width="2.6" d="M15 65h.1M89 61h.1M154 76h.1M252 22h.1M228 79h.1M339 65h.1M380 60h.1M443 15h.1M28 122h.1M117 111h.1M112 165h.1M202 103h.1M230 152h.1M295 124h.1M366 165h.1M392 107h.1M74 200h.1M17 179h.1M157 211h.1M202 249h.1M256 205h.1M303 167h.1M367 239h.1M438 247h.1M54 252h.1M92 260h.1M131 309h.1M220 296h.1M304 304h.1M377 273h.1M443 320h.1M29 306h.1M66 353h.1M168 347h.1M232 350h.1M269 361h.1M350 344h.1M376 397h.1M443 391h.1M26 421h.1M146 409h.1M276 419h.1M344 411h.1M401 426h.1"/>
+</svg>

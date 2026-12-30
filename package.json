@@ -1,0 +1,17 @@
+{
+  "name": "alumnx-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "python -m unittest discover -s tests"
+  },
+  "dependencies": {
+    "lucide-react": "1.72.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
