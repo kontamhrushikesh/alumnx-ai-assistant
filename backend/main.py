@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import agent, jobs, knowledge, store
+from . import agent, gateway, jobs, knowledge, store
 from .resume import MAX_UPLOAD
 
 load_dotenv(store.ROOT / ".env")
@@ -46,7 +46,8 @@ async def protect(request, call_next):
                 if len(window) >= 35:
                     return JSONResponse({"detail": "Please wait a minute and try again."}, 429)
                 window.append(now)
-            size = request.headers.get("content-length", "")
+            # A bodyless DELETE may omit Content-Length in both browsers and httpx.
+            size = request.headers.get("content-length", "0" if request.method == "DELETE" else "")
             limit = MAX_UPLOAD if request.url.path == "/api/resume" else 32_768
             if not size.isdigit() or len(size) > 10 or int(size) > limit:
                 return JSONResponse({"detail": "This request is too large or missing its size."}, 413)
@@ -86,12 +87,21 @@ class Save(BaseModel):
     saved: bool
 
 
+def services():
+    quota = gateway.status()
+    return dict(knowledge=knowledge.kb_available(), gateway=quota,
+                gemini=bool(quota or os.getenv("GEMINI_API_KEY", "").strip()),
+                jobs=bool(os.getenv("ALUMNX_MCP_URL", "").strip()))
+
+
 @app.get("/api/state")
 def state(request: Request):
-    return dict(threads=store.threads(request.state.owner),
-                services=dict(knowledge=knowledge.kb_available(),
-                              gemini=bool(os.getenv("GEMINI_API_KEY", "").strip()),
-                              jobs=bool(os.getenv("ALUMNX_MCP_URL", "").strip())))
+    return dict(threads=store.threads(request.state.owner), services=services())
+
+
+@app.post("/api/gateway/refresh")
+def refresh_gateway():
+    return gateway.refresh()
 
 
 def turn(owner, item, profile=None):
@@ -101,7 +111,8 @@ def turn(owner, item, profile=None):
     reply = agent.respond(item.text, history, mode=item.mode, query=item.query,
                           location=item.location, profile=profile)
     title = "Résumé and job matches" if profile and item.mode == "match" else "Résumé review" if profile else " ".join(item.text.split())[:72]
-    return store.append(owner, thread, question, reply, title)
+    result = store.append(owner, thread, question, reply, title)
+    return dict(result, services=services())
 
 
 @app.post("/api/chat")

@@ -24,6 +24,8 @@ dialog::backdrop{background:#092a2452;backdrop-filter:blur(3px)}
 .drop input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}
 .drop svg{width:30px;height:30px;margin-bottom:6px}
 .drop strong{word-break:break-word;text-align:center}
+.sample-resume{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--green);font-size:14px;font-weight:600;align-self:center}
+.sample-resume:hover{text-decoration:underline}
 .checkbox input{margin:0;width:17px;height:17px;accent-color:var(--green)}
 .note{background:#eef7f2;color:#456a5c;padding:12px 14px;font-size:13px;align-items:flex-start;border-radius:12px}
 .note svg{margin-top:2px}
@@ -32,6 +34,21 @@ button.primary.red{background:#a7372e}
 .service b{margin-right:auto;font-weight:550}
 .service span{color:var(--muted);font-size:13px}
 .service svg{color:var(--green)}
+.privacy span{text-align:center;text-wrap:balance}
+.balance{border:1px solid #cfe6dc;border-radius:14px;padding:13px 15px;background:#f6fbf8;color:#46675c;font-size:13px;display:grid;gap:8px;font-variant-numeric:tabular-nums}
+.balance-title,.balance-amount,.balance-actions,.balance-actions button{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.balance-title{font-weight:600;color:#166050}
+.balance-amount{margin-top:5px;gap:2px 12px}
+.balance-amount strong{font-size:17px;color:var(--ink)}
+.balance-sync{display:grid;gap:2px;font-size:12px}
+.balance-sync [role=status]{color:#8a4f0d}
+.balance-actions{font-size:12px;gap:4px 10px}
+.balance-actions button{border:1px solid #c6dfd4;border-radius:9px;color:#04674e;background:white;padding:7px 10px;font-size:13px;font-weight:600}
+.balance-actions button:disabled{color:#60736e;background:#ecf4ef}
+.balance-actions button:hover:not(:disabled){background:var(--soft)}
+.insights .balance{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-bottom:16px;padding:12px var(--ia-inset);background:#ebf7f1}
+.insights .balance-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.insights .balance-amount{margin-top:0}
 .choose{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;background:#f0f5f3;padding:4px}
 .choose button{padding:8px;color:var(--muted)}
 .choose button[aria-pressed=true]{color:var(--green);font-weight:600;background:white;border-radius:9px;box-shadow:var(--shadow)}

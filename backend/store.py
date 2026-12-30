@@ -40,6 +40,7 @@ def transaction():
 
 
 def initialize():
+    from . import budget
     with transaction() as execute:
         execute("""CREATE TABLE IF NOT EXISTS threads(
               id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL,
@@ -49,6 +50,7 @@ def initialize():
               id TEXT PRIMARY KEY, thread TEXT NOT NULL REFERENCES threads(id) ON DELETE CASCADE,
               position INTEGER NOT NULL, body TEXT NOT NULL, feedback TEXT,
               saved INTEGER NOT NULL DEFAULT 0, UNIQUE(thread,position))""")
+    budget.initialize()
 
 
 def threads(owner, thread_id=None):
@@ -93,9 +95,8 @@ def change(owner, tid, mid=None, field=None, value=None):
         else:
             assert field in ("saved", "feedback")
             result = execute(f"""UPDATE messages SET {field}=? WHERE thread=? AND id=?
-                                 AND position % 2=1
-                                 AND thread IN (SELECT id FROM threads WHERE owner=?)""".replace(
-                                     "position % 2=1", "mod(position,2)=1" if os.getenv("DATABASE_URL") else "position % 2=1"),
+                                 AND (position & 1)=1
+                                 AND thread IN (SELECT id FROM threads WHERE owner=?)""",
                              (value, tid, mid, owner))
         if result.rowcount != 1:
             raise HTTPException(404, "This conversation or reply is unavailable.")

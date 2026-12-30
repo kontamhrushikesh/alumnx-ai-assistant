@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY build.mjs ./
 COPY frontend ./frontend
+COPY examples/fictional-resume.docx ./examples/fictional-resume.docx
 RUN npm run build
 
 FROM python:3.12-slim-bookworm

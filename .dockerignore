@@ -12,4 +12,5 @@ __pycache__/
 *.db
 *.pdf
 *.docx
+!examples/fictional-resume.docx
 *.log

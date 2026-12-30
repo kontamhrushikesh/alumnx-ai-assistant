@@ -130,6 +130,10 @@ function App(){
       setActive(data.threads.some(t=>t.id===id)?id:null);setReady(true);setError('')
     }catch{setError('Couldn’t load your conversations. Check the connection and retry.')}
   }
+  async function refreshGateway(){
+    const gateway=await api('gateway/refresh','POST',{})
+    setServices(prev=>({...prev,gateway}))
+  }
   useEffect(()=>{load()},[])
   useEffect(()=>{
     if(ready) localStorage.setItem('alumnx.chat',active||'')
@@ -147,7 +151,15 @@ function App(){
   useEffect(()=>{
     if (!feed.current) return
     if(target.current){jump(target.current);target.current=null}
-    else {feed.current.scrollTop=feed.current.scrollHeight;setBelow(false)}
+    else {
+      const pane=feed.current
+      const last=!pending&&pane.querySelector('.messages > .bot:last-child')
+      // Keep the first job or the start of a long answer in view.
+      if(last&&last.offsetHeight>pane.clientHeight-32){
+        pane.scrollTop+=last.getBoundingClientRect().top-pane.getBoundingClientRect().top-18
+      }else pane.scrollTop=pane.scrollHeight
+      setBelow(pane.scrollHeight-pane.scrollTop-pane.clientHeight>200)
+    }
   },[active,messages.length,view,pending])
   useEffect(()=>{
     const el=input.current
@@ -165,8 +177,10 @@ function App(){
         if(tid) params.set('thread_id',tid)
         result=await api('resume?'+params,'POST',options.file)
       }else result=await api('chat','POST',{text:value,threadId:tid,...options})
-      setThreads(prev=>[result,...prev.filter(t=>t.id!==result.id)])
-      setActive(result.id)
+      const {services:latestServices,...updated}=result
+      if(latestServices)setServices(latestServices)
+      setThreads(prev=>[updated,...prev.filter(t=>t.id!==updated.id)])
+      setActive(updated.id)
     }catch(e){
       setError(e.message||'Couldn’t send your request.')
       if(!options.file)setText(value)
@@ -193,7 +207,7 @@ function App(){
   const showSide=(drawer?' drawer':'')+(collapsed?' collapsed':'')
   const controls={send,change,upload,searchJobs,notice,showUsage:m=>modal('reply',m),settings:()=>modal('settings')}
   return <div className={'workspace'+showSide} onClick={e=>{if(!e.target.closest('.hasMenu,.finder'))setPopup('')}} >
-    {view==='analytics'?<Analytics threads={threads} onBack={()=>setView('chat')} onOpen={open}/>:<>
+    {view==='analytics'?<Analytics threads={threads} gateway={services.gateway} onBack={()=>setView('chat')} onOpen={open}/>:<>
       {drawer&&<button className="scrim" aria-label="Dismiss sidebar" onClick={()=>setDrawer(false)}/>}
       <Sidebar threads={threads} active={active} open={open} collapse={()=>setCollapsed(true)} modal={modal} analytics={analytics} close={()=>setDrawer(false)}/>
       <main className="chat">
@@ -248,7 +262,10 @@ function App(){
               </div>
               <button className="send" aria-label="Send message" disabled={!text.trim()||!!pending}><SendHorizontal size={21}/></button>
             </form>
-            <div className="privacy"><ShieldCheck size={14}/> Your conversations are private to this browser</div>
+            <div className="privacy"><ShieldCheck size={14}/><span>{services.gateway
+              ?'Organizers log Gemini requests and replies. Keep private details out of chat.'
+              :services.gemini?'Gemini may process recent messages. Keep private details out of chat.'
+              :'Chat history is linked to this browser.'}</span></div>
           </footer>
         </div>
       </main>
@@ -256,8 +273,9 @@ function App(){
     {dialog&&<Modal title={titles[dialog.kind]} onClose={close} key={dialog.kind}>
       {dialog.kind==='jobs'&&<JobsForm profile={profile} onSubmit={send} initial={dialog.value}/>}
       {dialog.kind==='upload'&&<UploadForm initial={dialog.value} onSubmit={(file,match)=>send(match?'Review my résumé and find matching jobs.':'Review my résumé.',{file,match})}/>}
-      {dialog.kind==='settings'&&<Settings services={services}/>}
-      {['usage','reply'].includes(dialog.kind)&&<Usage messages={messages} query={dialog.value} analytics={analytics}/>}
+      {dialog.kind==='settings'&&<Settings services={services} onRefresh={refreshGateway} pending={!!pending}/>}
+      {['usage','reply'].includes(dialog.kind)&&<Usage messages={messages} query={dialog.value} analytics={analytics}
+        gateway={services.gateway}/>}
       {dialog.kind==='saved'&&<div className="fields">{saved.length?saved.map(m=><div className="saved" key={m.id}>
         <button onClick={()=>open(m.tid,m.id)}><b>{m.title}</b><span>{m.text}</span></button>
         <IconButton label="Unsave reply" onClick={()=>change(m,'saved',false)}><Bookmark fill="currentColor"/></IconButton>

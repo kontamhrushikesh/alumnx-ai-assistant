@@ -130,7 +130,8 @@ class JobsTests(unittest.TestCase):
         self.assertIn("FastAPI", call["arguments"]["resume_text"])
         self.assertNotIn("private", str(call))
         self.assertEqual(result["status"], "ok")
-        self.assertEqual([job["score"] for job in result["jobs"]], [85, 60])
+        self.assertEqual([job["fitScore"] for job in result["jobs"]], [85, 60])
+        self.assertEqual([job["score"] for job in result["jobs"]], [75, 75])
         self.assertEqual(result["jobs"][0]["gaps"], ["Docker"])
         self.assertEqual(result["jobs"][0]["url"], OPENING["jobLink"])
 
@@ -155,7 +156,8 @@ class JobsTests(unittest.TestCase):
                 {**OPENING, "jobLink": "https://example.test/c", "minExperience": "1.5 years"}]
         result, _ = self.run_portal({"structuredContent": {"jobs": rows}},
                                     {**PROFILE, "experienceYears": .5})
-        self.assertEqual([job["score"] for job in result["jobs"]], [85, 60])
+        self.assertEqual([job["fitScore"] for job in result["jobs"]], [85, 60])
+        self.assertEqual([job["score"] for job in result["jobs"]], [75, 75])
 
     def test_host_validation_and_secret_redaction(self):
         with patch.object(jobs, "build_opener") as opener:

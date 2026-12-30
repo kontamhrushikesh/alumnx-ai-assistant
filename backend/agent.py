@@ -5,9 +5,10 @@ from . import jobs, knowledge
 from .model import Model, evaluate, local
 
 JOB = re.compile(r"\b(jobs?|vacanc(?:y|ies)|opening[s]?|roles?|positions?|opportunities|hiring)\b", re.I)
-PROFILE = re.compile(r"\b((?:my |the |this )?(?:r[eé]sum[eé]|cv|profile)|for me|matching|my skills)\b", re.I)
+PROFILE = re.compile(r"\b((?:my |the |this )?(?:r[eé]sum[eé]|cv|profile)|my skills)\b", re.I)
 FIND = re.compile(r"\b(find|search|show|recommend|suggest|list|looking for|look for|any|get|matching)\b", re.I)
 CITY = re.compile(r"\s+(?:in|near|based in)\s+([a-zA-Z .-]{2,48})$", re.I)
+THANKS = re.compile(r"(?:great |okay |ok )?(?:thanks|thank you|thank you so much|that helped|perfect|awesome)")
 
 
 def latest(history, field):
@@ -15,7 +16,7 @@ def latest(history, field):
 
 
 def search_terms(question):
-    q = question.strip(" ?!.")
+    q = re.sub(r"\b(?:for me|please)\b", "", question, flags=re.I).strip(" ?!.")
     city = CITY.search(q)
     location = city[1].strip() if city else ""
     if city:
@@ -29,6 +30,11 @@ def search_terms(question):
 
 
 def find_jobs(query, profile, location, model):
+    # A chat message might contain contact details or a private link. Ask for a
+    # short search phrase before sending anything to the jobs service.
+    if re.search(r"@|https?://|www\.|(?:\d[ .-]?){7,}|[\r\n]", query + " " + location, re.I):
+        return dict(category="Job search", text="Please search with just a role, skill or city. Leave out contact details and links.",
+                    needsRole=True)
     if not profile and not query:
         return dict(category="Job search", text="Which role or skill should I search for?",
                     followups=["Find AI Engineer jobs", "Find Python jobs", "Find React developer jobs"],
@@ -54,7 +60,9 @@ def respond(question, history, *, mode="chat", query="", location="", profile=No
     saved_profile = latest(history, "profile")
     prior_search = latest(history, "search")
     lower = question.lower().strip(" ?.!")
-    knowledge_request = re.search(r"talent hunt|hackathon|jobs portal|jobs? board|program|course|cohort|placement|founder|guarantee|job support|what (?:is|does).*role", lower)
+    knowledge_request = re.search(r"talent hunt|hackathon|jobs? portal|jobs? board|\bprograms?\b|course|cohort|placement|founder|guarantee|job support|what (?:is|does).*role", lower)
+    profile_match = PROFILE.search(lower) or (re.search(r"\b(for me|matching)\b", lower)
+                                             and not search_terms(question)[0])
     search_requested = (JOB.search(question) and (FIND.search(question) or len(question.split()) <= 8)
                         or FIND.search(question) and re.search(r"\b(engineer|developer|data scientist|designer|analyst|internship)s?\b", lower))
     if profile is not None:
@@ -66,7 +74,9 @@ def respond(question, history, *, mode="chat", query="", location="", profile=No
             reply["text"] = "I extracted your profile. " + match["text"]
     elif mode == "keyword":
         reply = find_jobs(query, None, location, model)
-    elif mode == "match" or (not knowledge_request and PROFILE.search(lower) and JOB.search(lower)):
+    elif THANKS.fullmatch(lower):
+        reply = dict(text="You’re welcome! What else would you like to explore?", category="Other")
+    elif mode == "match" or (not knowledge_request and profile_match and JOB.search(lower)):
         if saved_profile:
             _, city = search_terms(question)
             reply = find_jobs("", saved_profile, location or city, model)
@@ -80,18 +90,19 @@ def respond(question, history, *, mode="chat", query="", location="", profile=No
         elif city == "try again":
             city = prior_search["location"]
         reply = find_jobs(prior_search["query"], saved_profile if prior_search["byProfile"] else None, city, model)
-    elif not knowledge_request and (search_requested or (previous.get("needsRole") and len(question.split()) <= 6)):
+    elif not knowledge_request and (search_requested or (previous.get("needsRole") and len(question.split()) <= 6
+                                                         and not re.match(r"^(?:what|when|who|how|help|hi|hello)\b", lower))):
         terms, city = search_terms(question)
         reply = find_jobs(terms, None, city, model)
     elif not knowledge_request and (PROFILE.search(lower) or re.search(r"\bmy (experience|education|qualifications)\b", lower)):
         reply = review(saved_profile) if saved_profile else dict(
             text="Attach a résumé and I’ll identify skills, experience and qualifications. Choose a PDF or DOCX with selectable text.",
             category="Résumé", needsResume=True)
-    elif re.fullmatch(r"(?:great |okay |ok )?(?:thanks|thank you|thank you so much|that helped|perfect|awesome)", lower):
-        reply = dict(text="You’re welcome! What else would you like to explore?", category="Other")
     else:
         model.stages.append(local("Source lookup"))
-        reply = knowledge.answer(question, history, model.generate if model.key else None)
-    sentiment, source = evaluate(model, history, question, reply["text"])
+        reply = knowledge.answer(question, history, model.generate if model.key else None,
+                                 private=model.is_hunt)
+    sentiment, source = evaluate(model, history, question, reply["text"],
+                                 local_only=profile is not None or reply["category"] in {"Résumé", "Job search"})
     return dict(**reply, role="assistant", sentiment=sentiment, sentimentSource=source,
-                stages=model.stages, modelUnavailable=model.failed)
+                stages=model.stages, modelUnavailable=model.failed, gatewayReason=model.reason)

@@ -2,9 +2,13 @@
 
 import argparse
 from pathlib import Path
+import ssl
 import sys
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
+
+from dotenv import load_dotenv
+import truststore
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend.knowledge import KB_DOCUMENT, MAX_BYTES, kb_path, parse_document
@@ -16,7 +20,7 @@ def read_source(path=None):
             raw = source.read(MAX_BYTES + 1)
     else:
         request = Request(KB_DOCUMENT + "/export?format=txt", headers={"Accept": "text/plain"})
-        with urlopen(request, timeout=20) as response:
+        with urlopen(request, timeout=20, context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)) as response:
             if response.headers.get_content_type() != "text/plain":
                 raise ValueError("The public Google Docs export did not return plain text.")
             raw = response.read(MAX_BYTES + 1)
@@ -44,6 +48,7 @@ def import_document(path=None):
 
 
 if __name__ == "__main__":
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
     parser = argparse.ArgumentParser(description="Refresh the Alumnx knowledge base from Google Docs or a trusted copy.")
     parser.add_argument("source", type=Path, nargs="?", help="Optional UTF-8 .txt export of the official document")
     args = parser.parse_args()

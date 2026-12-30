@@ -3,6 +3,7 @@ import {
   ArrowLeft, ArrowUpRight, Bot, CalendarDays, Check, ChevronDown,
   CircleDollarSign, Layers, MessageCircle, MessagesSquare, Search, Smile, User, X,
 } from 'lucide-react'
+import { GatewayBalance, money } from './components'
 import './analytics.css'
 
 const humanLabels = { happy: 'Happy', neutral: 'Neutral', unhappy: 'Not happy' }
@@ -11,11 +12,6 @@ const palette = ['#07876a', '#6797dc', '#dda249', '#9073c6', '#d78073', '#4faaba
 const integer = new Intl.NumberFormat('en-US')
 const number = n => n == null ? 'Unknown' : integer.format(n)
 const percent = (n, total) => total ? Math.round(n / total * 100) + '%' : '—'
-const money = n => {
-  if (n == null) return 'Unknown'
-  if (n > 0 && n < 0.000001) return '<$0.000001'
-  return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })
-}
 const displayDate = new Intl.DateTimeFormat('en', {
   month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
 })
@@ -206,7 +202,7 @@ function Conversation({ row, onOpen }) {
   </details>
 }
 
-export default function Analytics({ threads, onOpen, onBack }) {
+export default function Analytics({ threads, gateway, onOpen, onBack }) {
   const [days, setDays] = useState(0)
   const [search, setSearch] = useState('')
   const rows = conversations(threads, days ? Date.now() - days * 86400000 : 0)
@@ -244,8 +240,9 @@ export default function Analytics({ threads, onOpen, onBack }) {
         <Metric icon={Layers} label="Total tokens" value={number(totals.total)}
           detail={`${number(totals.input)} in · ${number(totals.output)} out`} />
         <Metric icon={CircleDollarSign} label="Estimated cost" value={money(totals.cost)}
-          detail={totals.cost == null ? 'Missing usage or rate' : 'Model usage in USD'} />
+          detail={totals.cost == null ? 'Missing usage or rate' : 'This browser · USD'} />
       </div>
+      <GatewayBalance gateway={gateway} />
       <div className="ia-charts">
         <Topics replies={replies} />
         <section className="ia-panel">

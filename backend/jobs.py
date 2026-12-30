@@ -106,8 +106,6 @@ class _Portal:
             for tool in listing["tools"]:
                 if tool["name"] == name:
                     args = _search_arguments(tool["inputSchema"], name, value, location)
-                    if "topN" in tool["inputSchema"].get("properties", {}):
-                        args["topN"] = 30
                     return self._post("tools/call", {"name": name, "arguments": args})
             if not listing.get("nextCursor"):
                 break
@@ -128,6 +126,8 @@ def _search_arguments(schema: dict, name: str, value: str, location: str) -> dic
             raise ValueError
         key = strings[0]
     args = {key: [value] if props[key].get("type") == "array" else value}
+    if "topN" in props:
+        args["topN"] = min(30, props["topN"].get("maximum", 30))
     for option in ("location", "city"):
         if option in props and location:
             args[option] = location
@@ -282,7 +282,6 @@ def _listed_skills(row, description):
 
 def _rank(row: dict, title: str, profile: dict) -> dict:
     description = _field(row, "description", "jobDescription", "job_description", "requirements")
-    skills = _field(row, "requiredSkills", "required_skills", "skills", "technologies", "tags")
     requirements = _listed_skills(row, description)
     known = {_skill_key(name) for name in profile.get("skills", [])}
     matched = [name for name in requirements if _skill_key(name) in known]
@@ -364,7 +363,8 @@ def _recommend(rows: list[dict], profile: dict | None, location: str, query: str
     if profile:
         # Use the requested role only to break score ties. Preserve portal order otherwise.
         words = set(re.findall(r"[\w+#]+", query.lower()))
-        jobs.sort(key=lambda j: (j["score"] if j["score"] is not None else -1,
+        jobs.sort(key=lambda j: (j["fitScore"] if j["fitScore"] is not None else -1,
+                                 j["score"] if j["score"] is not None else -1,
                                  len(words.intersection(j["title"].lower().split()))), reverse=True)
     return jobs
 
@@ -393,5 +393,5 @@ def search_jobs(query: str, profile: dict | None = None, location: str = "") -> 
     label = "opening" if len(jobs) == 1 else "openings"
     message = f"I found {len(jobs)} {label} on Alumnx Jobs."
     if profile:
-        message += " Scores measure listed skill matches, not hiring odds. Experience and education are shown separately."
+        message += " I ranked these by documented fit. Each card shows how your skills compare with the listing."
     return {"jobs": jobs, "status": "ok", "message": message}

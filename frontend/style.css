@@ -156,6 +156,12 @@ kbd{margin-left:auto;font:500 11px/1.4 "Segoe UI",sans-serif;background:#ffffff1
 .link{display:inline-flex;gap:5px;text-decoration:none;font-weight:600;font-size:14px}
 .job,.profile{margin:14px 0;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafcfb;font-size:14px}
 .job strong{color:var(--green);font-size:13px}
+.job .fit{background:#def4e9;border-radius:8px;padding:4px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.skill-match{display:flex;align-items:center;gap:10px;margin:11px 0 5px;color:#335d52;font-size:13px}
+.skill-match meter{flex:1;min-width:40px;height:13px;max-width:160px}
+.skill-match meter::-webkit-meter-optimum-value{background:#098766}
+.fit-info{margin-top:9px;font-size:13px;color:var(--muted);max-width:500px}
+.fit-info summary{cursor:pointer;font-weight:600;color:var(--green);padding:3px 0}
 .profile>div,.job p,.company{margin-top:7px;color:#506660;font-size:13px}
 .tags{gap:6px;flex-wrap:wrap;margin:10px 0}
 .tags span{background:#dff5ea;color:#096d55;border-radius:6px;padding:3px 8px;font-size:12px}

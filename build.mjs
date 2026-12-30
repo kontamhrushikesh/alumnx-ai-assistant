@@ -11,3 +11,4 @@ await build({
 })
 for (const asset of ['index.html','doodles.svg','assistant.svg','logo.svg'])
   await copyFile('frontend/' + asset, 'dist/' + asset)
+await copyFile('examples/fictional-resume.docx', 'dist/fictional-resume.docx')

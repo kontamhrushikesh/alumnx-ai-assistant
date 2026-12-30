@@ -164,7 +164,10 @@ def _experience(text: str) -> float | None:
             work = False
         if work:
             for start, end in period.findall(line):
-                employed.update(range(index(start), min(current, index(end)) + 1))
+                # Treat dates as elapsed months. Count a same-month internship once.
+                first, last = index(start), min(current, index(end))
+                if first <= last:
+                    employed.update(range(first, max(first + 1, last)))
     if employed:
         return round(len(employed) / 12, 3)
     if re.search(r"(?i)\b(?:fresher|no (?:prior |work )?experience)\b", text):

@@ -17,3 +17,4 @@ node_modules/
 *.doc
 *.pem
 !examples/fictional-resume.docx
+!docs/architecture.pdf
