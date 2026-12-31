@@ -55,6 +55,8 @@
   gap: 8px;
 }
 .insights .ia-header { margin-bottom: 24px; gap: 14px; }
+.insights .ia-title { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+.insights .ia-title .alumnx-logo { width: 34px; height: 34px; }
 .insights .ia-back, .insights .ia-filter, .insights .ia-search {
   height: 39px;
   border-radius: 10px;
@@ -243,6 +245,8 @@
 }
 @container (max-width: 550px) {
   .insights .ia-header { gap: 9px; margin-bottom: 17px; }
+  .insights .ia-title { gap: 6px; }
+  .insights .ia-title .alumnx-logo { width: 26px; height: 26px; }
   .insights h1 { font-size: 22px; }
   .insights .ia-filter select { padding: 0 27px 0 10px; font-size: 12px; }
   .insights .ia-filter svg:first-child, .insights .ia-chat-icon, .insights .ia-token-count { display: none; }

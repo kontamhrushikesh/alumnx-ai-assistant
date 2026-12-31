@@ -36,7 +36,7 @@ function Sidebar({threads,active,open,collapse,modal,analytics,close}){
   const list=threads.filter(t=>t.messages.some(m=>m.text.toLowerCase().includes(term.trim().toLowerCase())))
   const create=()=>{setTerm('');open(null)}
   return <aside className="side">
-    <div className="brand row"><div><img src="/logo.svg" alt=""/> Alumnx <span>AI</span></div>
+    <div className="brand row"><div><img className="alumnx-logo" src="/logo.svg" alt=""/> Alumnx <span>AI</span></div>
       <IconButton className="wide" label="Collapse sidebar" onClick={collapse}><PanelLeftClose/></IconButton>
       <IconButton className="narrow" label="Close sidebar" onClick={close}><X/></IconButton>
     </div>

@@ -223,7 +223,7 @@ export default function Analytics({ threads, gateway, onOpen, onBack }) {
         <button type="button" className="ia-back" onClick={onBack} aria-label="Back to chats" title="Back to chats">
           <ArrowLeft size={19} />
         </button>
-        <h1>Analytics</h1>
+        <h1 className="ia-title"><img className="alumnx-logo" src="/logo.svg" alt=""/>Analytics</h1>
         <div className="ia-filter">
           <CalendarDays size={16} />
           <select aria-label="Filter replies by time" value={days} onChange={e => setDays(+e.target.value)}>

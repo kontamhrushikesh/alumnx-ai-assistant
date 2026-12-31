@@ -39,6 +39,16 @@ svg.lucide{stroke-width:1.85}
 .brand{padding:0 17px 0 23px}
 .brand>div{font-weight:720;font-size:23px;letter-spacing:-1px;gap:5px}
 .brand img{width:36px;margin-right:6px}
+/* A short brand flourish on entry, with no continuous distracting motion. */
+.alumnx-logo{display:block;flex-shrink:0;transform-origin:50% 60%;animation:alumnx-logo-arrive 1.9s ease-in-out;transition:transform .25s ease,filter .25s ease}
+.alumnx-logo:hover{transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 3px 8px #04836145)}
+@keyframes alumnx-logo-arrive{
+  0%,100%{transform:none;filter:drop-shadow(0 0 0 #04836100)}
+  25%{transform:translateY(-3px) rotate(-7deg) scale(1.09);filter:drop-shadow(0 4px 8px #04836145)}
+  48%{transform:translateY(1px) rotate(3deg) scale(.98)}
+  72%{transform:translateY(-1px) rotate(-2deg) scale(1.025);filter:drop-shadow(0 2px 4px #04836125)}
+}
+@media(prefers-reduced-motion:reduce){.alumnx-logo,.alumnx-logo:hover{animation:none;transition:none;transform:none;filter:none}}
 .brand span{color:var(--green)}
 .brand .icon-btn{color:#70827e}
 .side-in{display:flex;flex-direction:column;flex:1;min-height:0;padding:12px 18px 0}
